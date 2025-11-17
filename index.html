@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday — For Cata 💜</title>
+<style>
+  :root{
+    --bg1: #2b0036; /* deep purple */
+    --bg2: #6a1b9a; /* mid purple */
+    --accent:#d6a4ff;
+    --card:#2f0b3a;
+    --glass: rgba(255,255,255,0.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter, system-ui, Arial, sans-serif;background:linear-gradient(120deg,var(--bg1),var(--bg2));color:#fff;min-height:100vh;overflow-x:hidden}
+  .wrap{max-width:980px;margin:30px auto;padding:18px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  h1{margin:0;font-size:1.6rem}
+  .small{opacity:0.9;font-size:0.95rem}
+
+  /* screens */
+  .screen{display:none;padding:28px;text-align:center}
+  .active{display:block}
+
+  button{background:linear-gradient(90deg,var(--accent),#b07bff);border:none;padding:12px 18px;border-radius:12px;color:#25002b;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(106,27,154,0.18)}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.08)}
+
+  /* photo layout */
+  .photos{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .photo{width:180px;height:260px;border-radius:12px;overflow:hidden;position:relative;border:4px solid rgba(255,255,255,0.05)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .caption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.45);padding:6px 8px;border-radius:8px;font-weight:700}
+
+  /* cake */
+  .cake-wrap{display:flex;justify-content:center;margin-top:14px}
+  .cake{width:260px;height:160px;background:linear-gradient(180deg,#ffdfef,#ffd6f4);border-radius:14px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,0.35);}
+  .cake:before{content:'';position:absolute;left:22px;right:22px;top:-20px;height:36px;background:linear-gradient(180deg,#fff4f8,#ffd6ea);border-radius:8px}
+  .candles{position:absolute;top:-6px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  .candle{width:8px;height:36px;background:#fff;border-radius:4px;position:relative}
+  .flame{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:16px;filter:drop-shadow(0 6px 6px rgba(255,120,180,0.35))}
+  .out{opacity:0}
+
+  /* confetti */
+  .confetti{position:fixed;pointer-events:none;left:0;top:0;width:100%;height:100%;overflow:hidden}
+  .confetti span{position:absolute;display:block;width:10px;height:14px;background:#fff;opacity:0.95;transform:rotate(20deg)}
+
+  /* quiz */
+  .quiz{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .choice{min-width:160px}
+
+  /* typewriter */
+  .typewriter{font-family:inherit;font-size:1.05rem;border-right:3px solid rgba(214,164,255,0.9);white-space:nowrap;overflow:hidden;display:inline-block;padding-right:6px}
+
+  /* footer */
+  footer{margin-top:18px;text-align:center;color:rgba(255,255,255,0.6)}
+
+  @media (max-width:600px){.photo{width:46vw;height:62vw}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <header>
+      <div>
+        <h1>Surprise for <span id="friendName">Cata</span> 🎉</h1>
+        <div class="small">An interactive birthday wish — purple theme ✨</div>
+      </div>
+      <div>
+        <button id="startBtn">Open Surprise</button>
+      </div>
+    </header>
+
+    <!-- Screens -->
+    <div id="loading" class="screen active">
+      <h2>Generating birthday magic…</h2>
+      <p class="small">Preparing a special interactive card — hold tight ✨</p>
+      <div style="margin-top:18px">
+        <button class="ghost" onclick="skipLoading()">Skip</button>
+      </div>
+    </div>
+
+    <div id="screen1" class="screen">
+      <h2>Hey <strong id="nameHeader">Cata</strong> — ready for a little fun?</h2>
+      <div class="photos" id="photosHolder"></div>
+      <div style="margin-top:18px">
+        <button onclick="toQuiz()">Let's play 🎮</button>
+      </div>
+    </div>
+
+    <div id="quiz" class="screen">
+      <h2 class="question">are you aware you are really gorjus</h2>
+      <div class="quiz">
+        <button class="choice" id="opt1">YES I AM AWARE</button>
+        <button class="choice" id="opt2" style="color:blue">YES BUT IN BLUE</button>
+      </div>
+    </div>
+    </div>
+
+    <div id="result" class="screen">
+      <h2>Congrats! 🎉</h2>
+      <div class="cake-wrap">
+        <div class="cake" id="cake">
+          <div class="candles" id="candles">
+            <div class="candle"><div class="flame">🔥</div></div>
+            <div class="candle"><div class="flame">🔥</div></div>
+            <div class="candle"><div class="flame">🔥</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="small">Blow on your mic or tap the cake below to blow out the candles!</p>
+      <div style="margin-top:12px">
+        <button onclick="blowClick()">Blow (tap)</button>
+      </div>
+    </div>
+
+    <div id="final" class="screen">
+      <h2 id="finalTitle">Happy Birthday!</h2>
+      <p class="typewriter" id="finalMsg"></p>
+      <div style="margin-top:18px"><button onclick="startConfetti()">Celebrate 🎊</button></div>
+    </div>
+
+    <footer>
+      <div class="small">Made with ❤️ — share this link with friends</div>
+    </footer>
+  </div>
+</div>
+
+<!-- confetti layer -->
+<div class="confetti" id="confetti"></div>
+
+<!-- background music (optional) -->
+<audio id="bgMusic" src="" loop></audio>
+
+<script>
+// ---------- Configuration & assets ----------
+const config = {
+  photos: ['photo1.jpg','photo2.jpg'], // add these files to repo
+  caption: 'who this model diva?',
+  friendName: 'Cata',
+  choices: ['Take a cake slice','Dance now','Make a wish']
+};
+
+// ---------- Helpers ----------
+function randChoice(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+// ---------- Loading & Start ----------
+const loading = document.getElementById('loading');
+const startBtn = document.getElementById('startBtn');
+startBtn.addEventListener('click', ()=>{ goToScreen('screen1'); loadPhotos(); });
+function skipLoading(){ goToScreen('screen1'); loadPhotos(); }
+
+function goToScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ---------- Photos (random placement) ----------
+function loadPhotos(){
+  const holder = document.getElementById('photosHolder');
+  holder.innerHTML='';
+  // shuffle and pick positions
+  const photos = config.photos.slice();
+  for(let i=0;i<photos.length;i++){
+    const div = document.createElement('div'); div.className='photo';
+    const img = document.createElement('img'); img.src = photos[i]; img.alt='Cata';
+    const cap = document.createElement('div'); cap.className='caption'; cap.innerText = config.caption;
+    div.appendChild(img); div.appendChild(cap);
+    holder.appendChild(div);
+  }
+}
+
+// randomize photo positions each time (simple):
+function shufflePhotos(){
+  const holder = document.getElementById('photosHolder');
+  for(let i=holder.children.length;i>=0;i--){ holder.appendChild(holder.children[Math.random()*i|0]); }
+}
+
+// ---------- Quiz / choices ----------
+const opt1 = document.getElementById('opt1');
+const opt2 = document.getElementById('opt2');
+const opt3 = document.getElementById('opt3');
+opt1.innerText = config.choices[0]; opt2.innerText=config.choices[1]; opt3.innerText=config.choices[2];
+opt1.onclick = ()=>showResult(0); opt2.onclick=()=>showResult(1); opt3.onclick=()=>showResult(2);
+
+function toQuiz(){ goToScreen('quiz'); shufflePhotos(); }
+function showResult(i){
+  // playful result text
+  const titles = ['Sweet pick!','Legendary!','Omg yes!'];
+  document.getElementById('finalTitle').innerText = titles[i]+' 🎉';
+  const messages = [
+    `You picked: ${config.choices[i]}. You deserve a day full of cake! 🍰`,
+    `You picked: ${config.choices[i]}. Dance like nobody's watching 🕺`,
+    `You picked: ${config.choices[i]}. Make one big wish and hold on tight ✨`
+  ];
+  document.getElementById('finalMsg').innerText = ''; // reset
+  goToScreen('result');
+  // set final message for typewriter after cake
+  window._finalMessage = messages[i] + '
+Love, your friend.';
+}
+
+// ---------- Cake & blowing (mic or tap) ----------
+const candles = document.querySelectorAll('.flame');
+let candlesOut = false;
+
+function extinguishCandles(){
+  if(candlesOut) return;
+  candles.forEach(f=>f.classList.add('out'));
+  candlesOut = true;
+  setTimeout(()=>{
+    goToScreen('final');
+    typeWriter(window._finalMessage || 'Happy Birthday — you are loved 💜');
+  },800);
+  startConfetti();
+}
+
+// Tap to blow
+function blowClick(){ extinguishCandles(); }
+
+// Mic detection for blowing
+async function initMic(){
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    const analyzer = ctx.createAnalyser(); analyzer.fftSize = 512;
+    src.connect(analyzer);
+    const data = new Uint8Array(analyzer.frequencyBinCount);
+    function check(){ analyzer.getByteFrequencyData(data);
+      let sum = 0; for(let i=0;i<data.length;i++) sum+=data[i];
+      const avg = sum / data.length;
+      // if loud: blow detected
+      if(avg > 40) { extinguishCandles(); stream.getTracks().forEach(t=>t.stop()); }
+      if(!candlesOut) requestAnimationFrame(check);
+    }
+    check();
+  }catch(e){ /* mic not allowed */ }
+}
+// try to init mic when result screen is shown
+const observer = new MutationObserver(()=>{
+  if(document.getElementById('result').classList.contains('active')) initMic();
+});
+observer.observe(document.body,{attributes:false,childList:true,subtree:true});
+
+// ---------- Typewriter ----------
+function typeWriter(text, speed=40){
+  const el = document.getElementById('finalMsg'); el.innerText='';
+  let i=0; function step(){
+    if(i<text.length){ el.innerText += text.charAt(i); i++; setTimeout(step,speed); }
+  }
+  step();
+}
+
+// ---------- Confetti ----------
+function startConfetti(){
+  const container = document.getElementById('confetti');
+  for(let i=0;i<120;i++){
+    const s = document.createElement('span');
+    s.style.left = (Math.random()*100)+'%';
+    s.style.top = (-Math.random()*15)+'%';
+    s.style.background = `hsl(${Math.random()*320},80%,70%)`;
+    s.style.transform = `rotate(${Math.random()*360}deg)`;
+    s.style.opacity = Math.random()*0.9+0.3;
+    s.style.width = (6+Math.random()*10)+'px';
+    s.style.height = (10+Math.random()*14)+'px';
+    container.appendChild(s);
+    // animate using CSS transforms via JS
+    const endX = (Math.random()*200-100);
+    const endY = window.innerHeight + 200 + Math.random()*200;
+    s.animate([{transform:'translateY(0px) rotate(0deg)'},{transform:`translate(${endX}px, ${endY}px) rotate(${360+Math.random()*360}deg)`}],{duration:3000+Math.random()*2000,iterations:1,easing:'cubic-bezier(.2,.9,.2,1)'});
+    setTimeout(()=>s.remove(),5000);
+  }
+}
+
+// ---------- Auto play music (optional) ----------
+function setMusic(url){ const a=document.getElementById('bgMusic'); a.src=url; try{ a.play(); }catch(e){} }
+
+// init
+document.getElementById('friendName').innerText = config.friendName;
+setMusic(''); // leave empty unless you add a file
+
+</script>
+</body>
+</html>
